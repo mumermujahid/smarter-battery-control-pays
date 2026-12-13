@@ -19,37 +19,31 @@ The study has two layers that share one chain of components:
 
 ---
 
-## ⚠ Two things to read before using the plant files
+## The model, and the two problems that were found and fixed
 
-### 1. The model is deposited at 5 µs; the paper reports 1 µs
+Two problems were found during the work and both are fixed in the deposit.
 
-Solver `FixedStep = 5e-6`, and the MPPT window `Nn = 2000` inside the MPPT Function
-block. **The main results in the paper are at 1 µs.** To reproduce them, set
+**The solver step.** At 5 µs the modulator resolves only 40 duty levels per carrier
+period instead of 200, which inflates the grid-current distortion from 0.74 % to 1.80 %
+at full irradiance. Section 6.1 and Table 6 quantify this. Every main result in the
+paper is at 1 µs.
 
-* Model Settings → Solver → Fixed-step size: `1e-6`
-* MPPT Function block: `Nn = 10000` (a 10 ms window at the 1 µs step)
-
-and the eleven block parameters that hold the step literally: `PI_d`, `PI_q`,
-`PWM Generator`, `PWM Generator (2-Level)`, `powergui`, and the six loggers
-`duty_ws`, `idio_ws`, `ipv_ws`, `ppv_ws`, `vdc_ws`, `vpv_ws`. `battery_fix.m`
-does all of this automatically (lines 16–28) and is the simplest template.
-
-At 5 µs the modulator resolves only 40 duty levels per carrier period instead of 200,
-which inflates the grid-current distortion from 0.74 % to 1.80 % at full irradiance.
-Section 6.1 and Table 6 quantify this. The runs that are *meant* to be at 5 µs are
-marked in Tables 4, 7, 10 and 14.
-
-### 2. The battery current loop needed a correction
-
-As deposited, `Saturation2` is limited to ±0.5 and so outputs 0.5 instead of the
-DC-link voltage, making the commanded duty 1400 times the intended
-(V_bat − PI)/V_dc. `battery_fix.m` diagnoses this and corrects it by setting the
-`Saturation2` limits to 100–1000 V. **Every battery result, Table 11, Fig. 8 and the
-loss map in the paper come from the corrected controller.** The error changed the
+**The battery current loop.** `Saturation2` was limited to ±0.5 and so output 0.5
+instead of the DC-link voltage, making the commanded duty 1400 times the intended
+(V_bat − PI)/V_dc. The fix sets its limits to 100–1000 V. The error changed the
 controller's mode, not the averaged plant behaviour, and no conclusion depends on it;
 the paper documents it openly.
 
----
+**So two models are deposited:**
+
+| File | State | Use it for |
+|---|---|---|
+| `grid_inv_test_battery_1us_corrected.slx` | 1 µs, corrected loop, `Nn = 10000` | **Reproducing the paper.** This is the model the main results come from |
+| `grid_inv_test_battery.slx` | 5 µs, as built, `Nn = 2000` | The step-dependence comparison in Section 6.1, and the starting point the scripts expect |
+
+`battery_fix.m` and `finestep_console.m` both begin from the as-built model and apply
+the changes themselves, so run those against `grid_inv_test_battery.slx`.
+`save_model_1us.m` is the script that produced the corrected copy.
 
 ## Contents
 
@@ -99,6 +93,7 @@ figures/         The 16 figures as published, and the graphical abstract
 | `fine_reruns.m` | The 1 µs reruns of the affected cases | `fine_reruns_console.txt` |
 | `model_dump.m` | Dumps every block and parameter of the model | `model_dump.txt` |
 | `inspect_model.m` | Prints solver settings, step-holding parameters, Step blocks and logged signals. Changes nothing | — |
+| `save_model_1us.m` | Writes `grid_inv_test_battery_1us_corrected.slx` from the as-built model | — |
 | `bias_test.m`, `check_ammeter.m`, `damper_console.m`, `make_battery_figure.m`, `figexport2.m` | Supporting checks and figure export | `bias_test_console.txt`, `damper_console.txt` |
 
 **Plant results**
@@ -108,32 +103,37 @@ figures/         The 16 figures as published, and the graphical abstract
 | `master_E_cosim_map_1us.csv` | **The 34-point loss map the paper reports**: 1 µs, corrected controller |
 | `master_E_cosim_map_5us_asbuilt.csv` | The same sweep at 5 µs with the as-built controller. Superseded; kept for the comparison in Section 6.1 |
 | `convergence_below1us.csv` | Efficiency and distortion at 1, 0.5 and 0.25 µs (Section 3.4) |
-| `master_A_weakgrid_midday.csv`, `master_B_weakgrid_gains.csv`, `master_D_midday_noff.csv` | Weak-grid, gain-set and feed-forward sweeps from the 15 November master run |
+| `table5_plant_averages_1us.csv` | Table 5: PV, DC-link and AC power, stage efficiencies, distortion |
+| `master_A_weakgrid_midday_1us.csv` | Table 12: weak-grid midday sweep, SCR 0 to 2 |
+| `master_B_weakgrid_gains_1us.csv` | Table 13: gain sets, original / scaled / scaled ×1.5 |
+| `master_D_midday_noff_1us_corrected.csv` | Table 14: midday step with and without feed-forward |
+| `battery_stage_300_1us_corrected.csv` | Table 11: battery stage at 300 W/m² |
+| `tracker_steady_states_1us.csv` | Tracker steady states, 300 to 1000 W/m² |
+| `harmonics_vs_irradiance_1us.csv` | Harmonic currents against irradiance |
+| `master_A_weakgrid_midday.csv`, `master_B_weakgrid_gains.csv`, `master_D_midday_noff.csv` | The same sweeps at 5 µs with the as-built controller, kept for the Section 6.1 comparison |
 | `item1_battery.csv`, `item1_battery_v2.csv`, `item2_weakgrid.csv`, `item2c_retune.csv`, `item2d_bandwidth.csv`, `item3_ramps.csv`, `item3_steady.csv` | Intermediate review runs |
 | `figdata_battery_stage_300.csv`, `figdata_fig5_run_1000to600.csv`, `figdata_fig6a_iabc_1000.csv`, `fine_battery_fixed.txt` | The time series behind Figs. 5 to 8 |
 
 ### Which run produced which number
 
-The plant results were produced over several days as two problems were found and
-fixed: the 5 µs modulator resolution, and the `Saturation2` clamp. **The CSV files
-are not all from the same configuration, and the paper reports the latest of each.**
-Read this table before comparing any deposited file with any table in the paper.
+Every table in the paper now has a 1 µs file in this folder, so no reader has to work
+back from a console log. The files ending `_1us` are what the paper reports; the ones
+without are the earlier 5 µs as-built runs, kept only for the step comparison in
+Section 6.1.
 
-| Source | Step | Controller | Status |
-|---|---|---|---|
-| `master_E_cosim_map_1us.csv` | 1 µs | corrected | **Reported in §7.9 and Fig. 1** |
-| `master_E_cosim_map_5us_asbuilt.csv`, `master_A/B/D_*.csv` | 5 µs | as built | Superseded. The values reported in Tables 12 to 14 come from the later 1 µs reruns, whose output is in the console logs listed above, not in these CSVs |
-| `battery_fix_console.txt` | 1 µs | corrected | Provenance for Table 11, Table 14, §6.3 and §7.9 |
-| `finestep_console.txt`, `convergence_below1us.csv` | 1, 0.5, 0.25 µs | — | Provenance for Table 5 and §3.4 |
-| `loss_map_from_simulink.csv` | 5 µs | as built | The curve the published Section 8.4 re-costing used. Its values (80.2 % and 96.7 %, port efficiencies 98.6 % and 98.9 %, 33 W idle loss) are what Section 8.4 quotes. Section 7.9 reports the 1 µs corrected map separately, and the two are not interchangeable |
+The 1 µs CSVs were extracted from the console logs of the runs that produced them —
+`fine_reruns_console.txt` for Tables 5, 12 and 13, and `battery_fix_console.txt` for
+Tables 11 and 14 and the loss map. Those runs printed their results to the diary
+without writing tables, so the logs are the primary record and are deposited alongside.
+Printed precision is preserved. As a check, the PV-path efficiencies in
+`master_E_cosim_map_1us.csv` at zero battery power are 80.78, 91.17, 94.57 and 96.94 %
+at 150, 300, 500 and 1000 W/m², which are the 80.8, 91.2, 94.6 and 96.9 % in §7.9.
 
-`master_E_cosim_map_1us.csv` was reconstructed from the Part M section of
-`battery_fix_console.txt`. That run printed each of its 34 operating points to the
-console but did not write a table, so the log is the only record of it. The
-reconstruction preserves the printed precision (three decimals in kW); the PV-path
-efficiencies it gives at zero battery power are 80.78, 91.17, 94.57 and 96.94 % at
-150, 300, 500 and 1000 W/m², which are the 80.8, 91.2, 94.6 and 96.9 % reported in
-§7.9.
+One file is deliberately **not** at 1 µs: `loss_map_from_simulink.csv`, the
+loading-versus-efficiency curve that `sim_review.py` reads for the re-costing in
+Section 8.4. That re-costing was run with the 5 µs curve, and Section 8.4 quotes its
+values (80.2 % and 96.7 %, port efficiencies 98.6 % and 98.9 %, 33 W idle loss)
+accordingly. Section 7.9 reports the 1 µs map separately.
 
 ### A note on the port-to-port battery efficiency
 
@@ -222,8 +222,10 @@ sensitivity case. On Windows PowerShell use `$env:FC_FILE = "..."`; `set` does n
 ## Reproducing the plant results
 
 MATLAB R2023a with Simulink and Simscape Electrical (Specialized Power Systems).
-Open MATLAB in `matlab/` and run `battery_fix.m` for the battery results and the loss
-map, or `finestep_console.m` for the step-convergence results. Both switch the model
+Open MATLAB in `matlab/`. To reproduce the paper, run `battery_fix.m` for the battery
+results and the loss map, or `finestep_console.m` for the step-convergence results; both
+start from `grid_inv_test_battery.slx` and switch it to 1 µs themselves. To work with the
+paper's model directly, open `grid_inv_test_battery_1us_corrected.slx`. Both switch the model
 to 1 µs, run, and **close the model without saving**, so the deposited `.slx` is never
 modified. Expect about 90 minutes for `battery_fix.m` and 40 to 50 minutes for
 `finestep_console.m`. Each writes its own console log.
