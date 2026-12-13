@@ -1,0 +1,12 @@
+GRID CHARGING (RQ3) AND DEGRADATION COST (RQ4), 31 PRECON homes, 370 test days, base peak hours, PV 4.96 kWp x 0.8. Rs per year per home.
+Optimum = perfect-foresight LP. 'gridcharge' lets the battery also charge from the grid. Savings are net of the degradation (wear) cost at the stated rate.
+
+--- degradation Rs 9.5/kWh (cycle-limited) ---
+battery saving at the optimum (net of wear): median 47,415 [min 29,772, max 59,229]; homes with saving at or below zero: 0/31
+baseline 99.0% of optimum (median); rule v2 + LSTM 99.5%; gain v2 + LSTM vs baseline: mean 1,011, median 223, better in 27/31
+allowing grid charging in the optimum: extra saving mean 0, median 0, max 0 Rs/yr; homes with extra saving above Rs 100: 0/31; grid energy charged: mean 0 kWh/yr, max 0
+
+--- degradation Rs 15.6/kWh (10 years, one cycle a day) ---
+battery saving at the optimum (net of wear): median 33,984 [min 21,011, max 44,555]; homes with saving at or below zero: 0/31
+baseline 98.6% of optimum (median); rule v2 + LSTM 99.5%; gain v2 + LSTM vs baseline: mean 1,113, median 240, better in 28/31
+allowing grid charging in the optimum: extra saving mean -0, median 0, max 0 Rs/yr; homes with extra saving above Rs 100: 0/31; grid energy charged: mean 0 kWh/yr, max 0

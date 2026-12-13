@@ -1,0 +1,15 @@
+HOURLY vs 15-min vs 5-min OPERATION on representative homes [4, 23, 42] (1-min loads averaged to the step). Test slice, month weighted. Rs/yr.
+PV: ERA5 hourly GHI interpolated to the step ('interp' - cannot reproduce real PV variability) (no PV5_FILE given: variability case skipped).
+Dispatch is instantaneous at each step (battery follows measured net load) - the realistic causal controller; the hourly result is the paper's idealised case.
+
+[interp]
+ home  step   baseline    v2+pers    v2+LSTM   gain v2+LSTM vs baseline  LSTM vs pers
+    4   60m    305,383    302,390    302,606                      2,778          -216
+    4   15m    305,405    302,095    302,307                      3,098          -212
+    4    5m    305,677    302,272    302,480                      3,197          -209
+   23   60m    117,639    116,703    116,669                        970            34
+   23   15m    117,489    116,462    116,416                      1,073            45
+   23    5m    117,865    116,803    116,748                      1,117            55
+   42   60m     -7,843     -7,813     -7,914                         71           101
+   42   15m     -8,155     -8,128     -8,223                         68            95
+   42    5m     -8,086     -8,060     -8,154                         68            95

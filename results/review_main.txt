@@ -1,0 +1,31 @@
+MAIN RESULT, test slice = day 93..462 (370 days), calendar-month weighted to 365 days. Rs/yr/home. Homes 31.
+
+--- base ---  battery saving at optimum: median 47,614; equivalence margin delta = Rs 476/yr
+baseline rule          median  99.0% of optimum, mean saving vs no battery 45,886
+rule v2+persistence    median  99.4% of optimum, mean saving vs no battery 46,967
+rule v2+LSTM           median  99.5% of optimum, mean saving vs no battery 46,919
+rule v2+perfect        median  99.8% of optimum, mean saving vs no battery 47,165
+rule v2+LSTM vs baseline: mean 1,033 Rs/yr [95% 268, 1,968] (homes x months bootstrap), median across homes 226, A cheaper in 27/31 homes; 90% [377, 1,812] vs margin +/-476: A better, but not shown to exceed the margin
+rule v2+persistence vs baseline: mean 1,081 Rs/yr [95% 353, 2,003] (homes x months bootstrap), median across homes 121, A cheaper in 23/31 homes; 90% [433, 1,848] vs margin +/-476: A better, but not shown to exceed the margin
+rule v2+LSTM vs rule v2+persistence: mean -48 Rs/yr [95% -257, 82] (homes x months bootstrap), median across homes 24, A cheaper in 20/31 homes; 90% [-208, 68] vs margin +/-476: equivalent within +/-Rs 476
+rule v2+perfect vs rule v2+LSTM: mean 246 Rs/yr [95% 125, 447] (homes x months bootstrap), median across homes 132, A cheaper in 30/31 homes; 90% [137, 403] vs margin +/-476: equivalent within +/-Rs 476
+
+--- peak_minus1h ---  battery saving at optimum: median 44,601; equivalence margin delta = Rs 446/yr
+baseline rule          median  99.2% of optimum, mean saving vs no battery 43,641
+rule v2+persistence    median  99.3% of optimum, mean saving vs no battery 44,167
+rule v2+LSTM           median  99.2% of optimum, mean saving vs no battery 44,091
+rule v2+perfect        median  99.7% of optimum, mean saving vs no battery 44,386
+rule v2+LSTM vs baseline: mean 451 Rs/yr [95% -39, 1,073] (homes x months bootstrap), median across homes 83, A cheaper in 19/31 homes; 90% [29, 955] vs margin +/-446: inconclusive
+rule v2+persistence vs baseline: mean 527 Rs/yr [95% 73, 1,137] (homes x months bootstrap), median across homes 1, A cheaper in 16/31 homes; 90% [134, 1,023] vs margin +/-446: A better, but not shown to exceed the margin
+rule v2+LSTM vs rule v2+persistence: mean -76 Rs/yr [95% -265, 52] (homes x months bootstrap), median across homes -29, A cheaper in 14/31 homes; 90% [-223, 33] vs margin +/-446: equivalent within +/-Rs 446
+rule v2+perfect vs rule v2+LSTM: mean 295 Rs/yr [95% 160, 483] (homes x months bootstrap), median across homes 218, A cheaper in 30/31 homes; 90% [178, 442] vs margin +/-446: equivalent within +/-Rs 446
+
+--- peak_plus1h ---  battery saving at optimum: median 49,112; equivalence margin delta = Rs 491/yr
+baseline rule          median  98.1% of optimum, mean saving vs no battery 46,836
+rule v2+persistence    median  99.6% of optimum, mean saving vs no battery 48,913
+rule v2+LSTM           median  99.6% of optimum, mean saving vs no battery 48,869
+rule v2+perfect        median  99.8% of optimum, mean saving vs no battery 49,055
+rule v2+LSTM vs baseline: mean 2,033 Rs/yr [95% 814, 3,525] (homes x months bootstrap), median across homes 730, A cheaper in 29/31 homes; 90% [959, 3,255] vs margin +/-491: A better by more than the margin
+rule v2+persistence vs baseline: mean 2,077 Rs/yr [95% 843, 3,555] (homes x months bootstrap), median across homes 713, A cheaper in 28/31 homes; 90% [1,013, 3,296] vs margin +/-491: A better by more than the margin
+rule v2+LSTM vs rule v2+persistence: mean -44 Rs/yr [95% -239, 71] (homes x months bootstrap), median across homes 19, A cheaper in 19/31 homes; 90% [-196, 57] vs margin +/-491: equivalent within +/-Rs 491
+rule v2+perfect vs rule v2+LSTM: mean 186 Rs/yr [95% 81, 381] (homes x months bootstrap), median across homes 68, A cheaper in 31/31 homes; 90% [91, 331] vs margin +/-491: equivalent within +/-Rs 491

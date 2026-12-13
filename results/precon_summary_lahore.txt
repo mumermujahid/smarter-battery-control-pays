@@ -1,0 +1,37 @@
+PRECON multi-home test: 31 Pakistani homes (load 2018-19 mapped onto the 370-day test calendar), PV 4.96 kWp x PR 0.8 (placeholder), real Islamabad forecasts, Rs per year per home.
+
+--- base ---
+battery saving vs no battery (optimum): median 47,415  [min 29,772, max 59,229] Rs/yr
+baseline rule: median 99.0% of optimum (quartiles 94.4 to 99.4)
+rule v2 + persistence   : median 99.4% of opt; gain vs baseline mean 1,067, median 119, homes better 23/31
+rule v2 + LSTM          : median 99.5% of opt; gain vs baseline mean 1,011, median 223, homes better 27/31
+rule v2 + perfect       : median 99.8% of opt; gain vs baseline mean 1,263, median 327, homes better 30/31
+rule v2 + LSTM gain vs baseline, mean 1,011, 95% interval across homes [530, 1,572]
+gap baseline to optimum: median 431, max 7,065 Rs/yr
+  low use  (8-15 kWh/day): battery saving 41,922, baseline 99.5% of opt, v2+LSTM gain 70
+  mid use  (16-23 kWh/day): battery saving 48,328, baseline 98.9% of opt, v2+LSTM gain 390
+  high use (24-57 kWh/day): battery saving 53,179, baseline 94.2% of opt, v2+LSTM gain 2,303
+
+--- peak_minus1h ---
+battery saving vs no battery (optimum): median 44,411  [min 27,839, max 55,667] Rs/yr
+baseline rule: median 99.1% of optimum (quartiles 96.5 to 99.6)
+rule v2 + persistence   : median 99.3% of opt; gain vs baseline mean 519, median 1, homes better 16/31
+rule v2 + LSTM          : median 99.2% of opt; gain vs baseline mean 436, median 82, homes better 19/31
+rule v2 + perfect       : median 99.7% of opt; gain vs baseline mean 735, median 221, homes better 29/31
+rule v2 + LSTM gain vs baseline, mean 436, 95% interval across homes [152, 775]
+gap baseline to optimum: median 309, max 3,988 Rs/yr
+  low use  (8-15 kWh/day): battery saving 39,276, baseline 99.6% of opt, v2+LSTM gain -1
+  mid use  (16-23 kWh/day): battery saving 45,203, baseline 99.2% of opt, v2+LSTM gain 19
+  high use (24-57 kWh/day): battery saving 50,045, baseline 96.0% of opt, v2+LSTM gain 916
+
+--- peak_plus1h ---
+battery saving vs no battery (optimum): median 49,121  [min 31,114, max 62,057] Rs/yr
+baseline rule: median 98.0% of optimum (quartiles 91.7 to 99.1)
+rule v2 + persistence   : median 99.5% of opt; gain vs baseline mean 2,053, median 703, homes better 28/31
+rule v2 + LSTM          : median 99.6% of opt; gain vs baseline mean 2,001, median 720, homes better 29/31
+rule v2 + perfect       : median 99.7% of opt; gain vs baseline mean 2,192, median 788, homes better 31/31
+rule v2 + LSTM gain vs baseline, mean 2,001, 95% interval across homes [1,170, 2,954]
+gap baseline to optimum: median 896, max 11,678 Rs/yr
+  low use  (8-15 kWh/day): battery saving 43,985, baseline 99.1% of opt, v2+LSTM gain 223
+  mid use  (16-23 kWh/day): battery saving 51,043, baseline 97.9% of opt, v2+LSTM gain 945
+  high use (24-57 kWh/day): battery saving 54,641, baseline 90.7% of opt, v2+LSTM gain 4,354

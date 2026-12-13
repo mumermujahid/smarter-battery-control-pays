@@ -1,0 +1,43 @@
+PEAK-ONLY HEURISTIC COMPARATOR AND SENSITIVITIES, 31 PRECON homes, 370 test days, base peak hours, PV 4.96 kWp x 0.8. Rs per year per home.
+peak-only = discharge only inside the peak window, no forecast (what Lorenz scenarios B/C reduce to on a two-price tariff, without overflow prevention).
+
+--- default (min 10%, 6 kW) ---
+battery saving at the optimum: median 47,415
+  baseline rule            median  99.0% of opt (quartiles 94.4-99.4); gain vs baseline mean       0, median      0, better in 0/31
+  peak-only rule           median  65.1% of opt (quartiles 57.5-71.4); gain vs baseline mean -14,323, median -15,963, better in 1/31
+  rule v2 + persistence    median  99.4% of opt (quartiles 99.3-99.5); gain vs baseline mean   1,067, median    119, better in 23/31
+  rule v2 + LSTM           median  99.5% of opt (quartiles 99.2-99.7); gain vs baseline mean   1,011, median    223, better in 27/31
+  rule v2 + perfect        median  99.8% of opt (quartiles 99.7-99.8); gain vs baseline mean   1,263, median    327, better in 30/31
+  rule v2 + LSTM vs peak-only: mean 15,334 Rs/yr (positive = v2 better), better in 31/31 homes
+
+--- min charge 20% ---
+battery saving at the optimum: median 45,361
+  baseline rule            median  99.0% of opt (quartiles 94.5-99.4); gain vs baseline mean       0, median      0, better in 0/31
+  peak-only rule           median  67.3% of opt (quartiles 59.3-72.7); gain vs baseline mean -12,781, median -14,281, better in 1/31
+  rule v2 + persistence    median  99.5% of opt (quartiles 99.3-99.6); gain vs baseline mean   1,083, median    182, better in 24/31
+  rule v2 + LSTM           median  99.6% of opt (quartiles 99.3-99.7); gain vs baseline mean   1,059, median    227, better in 28/31
+  rule v2 + perfect        median  99.8% of opt (quartiles 99.8-99.9); gain vs baseline mean   1,248, median    348, better in 30/31
+  rule v2 + LSTM vs peak-only: mean 13,839 Rs/yr (positive = v2 better), better in 31/31 homes
+
+--- power cap 5.12 kW ---
+battery saving at the optimum: median 47,415
+  baseline rule            median  99.0% of opt (quartiles 94.4-99.4); gain vs baseline mean       0, median      0, better in 0/31
+  peak-only rule           median  65.1% of opt (quartiles 57.5-71.4); gain vs baseline mean -14,323, median -15,963, better in 1/31
+  rule v2 + persistence    median  99.4% of opt (quartiles 99.3-99.5); gain vs baseline mean   1,067, median    119, better in 23/31
+  rule v2 + LSTM           median  99.5% of opt (quartiles 99.2-99.7); gain vs baseline mean   1,011, median    223, better in 27/31
+  rule v2 + perfect        median  99.8% of opt (quartiles 99.7-99.8); gain vs baseline mean   1,263, median    327, better in 30/31
+  rule v2 + LSTM vs peak-only: mean 15,334 Rs/yr (positive = v2 better), better in 31/31 homes
+
+--- min 20% and 5.12 kW ---
+battery saving at the optimum: median 45,361
+  baseline rule            median  99.0% of opt (quartiles 94.5-99.4); gain vs baseline mean       0, median      0, better in 0/31
+  peak-only rule           median  67.3% of opt (quartiles 59.3-72.7); gain vs baseline mean -12,781, median -14,281, better in 1/31
+  rule v2 + persistence    median  99.5% of opt (quartiles 99.3-99.6); gain vs baseline mean   1,083, median    182, better in 24/31
+  rule v2 + LSTM           median  99.6% of opt (quartiles 99.3-99.7); gain vs baseline mean   1,059, median    227, better in 28/31
+  rule v2 + perfect        median  99.8% of opt (quartiles 99.8-99.9); gain vs baseline mean   1,248, median    348, better in 30/31
+  rule v2 + LSTM vs peak-only: mean 13,839 Rs/yr (positive = v2 better), better in 31/31 homes
+
+--- default case by daily use ---
+  low use  (8-15 kWh/day): baseline 99.5%, peak-only 57.0%, v2+LSTM 99.7% of opt; gain peak-only -16,874, v2+LSTM 96; charge at peak start (kWh of 10.24): baseline 10.04, rule v2 10.10
+  mid use  (16-23 kWh/day): baseline 98.9%, peak-only 65.3%, v2+LSTM 99.5% of opt; gain peak-only -17,140, v2+LSTM 596; charge at peak start (kWh of 10.24): baseline 9.56, rule v2 9.78
+  high use (24-57 kWh/day): baseline 94.2%, peak-only 76.8%, v2+LSTM 98.9% of opt; gain peak-only -8,700, v2+LSTM 2,433; charge at peak start (kWh of 10.24): baseline 7.66, rule v2 8.54

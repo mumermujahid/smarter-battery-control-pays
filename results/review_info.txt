@@ -1,0 +1,21 @@
+INFORMATION SETS for rule v2 (reserve floor built from forecast net load = load forecast - PV forecast); test slice, month weighted.
+perfect_load = true hourly load; hist_load = mean of the same hour on the previous 4 same-weekday days; noisy_load = true load x (1 + 0.3 N(0,1)).
+Realised dispatch always uses the true load. Rs/yr/home; positive = A cheaper.
+
+[perfect_load]
+v2+LSTM vs baseline: mean 1,033 Rs/yr [95% 268, 1,968] (homes x months bootstrap), median across homes 226, A cheaper in 27/31 homes; 90% [377, 1,812] vs margin +/-468: A better, but not shown to exceed the margin
+v2+persistence vs baseline: mean 1,081 Rs/yr [95% 353, 2,003] (homes x months bootstrap), median across homes 121, A cheaper in 23/31 homes; 90% [433, 1,848] vs margin +/-468: A better, but not shown to exceed the margin
+v2+LSTM vs v2+persistence: mean -48 Rs/yr [95% -257, 82] (homes x months bootstrap), median across homes 24, A cheaper in 20/31 homes; 90% [-208, 68] vs margin +/-468: equivalent within +/-Rs 468
+v2+perfect PV vs v2+LSTM: mean 246 Rs/yr [95% 125, 447] (homes x months bootstrap), median across homes 132, A cheaper in 30/31 homes; 90% [137, 403] vs margin +/-468: equivalent within +/-Rs 468
+
+[hist_load]
+v2+LSTM vs baseline: mean 513 Rs/yr [95% -194, 1,384] (homes x months bootstrap), median across homes 59, A cheaper in 26/31 homes; 90% [-95, 1,204] vs margin +/-468: inconclusive
+v2+persistence vs baseline: mean 596 Rs/yr [95% -11, 1,408] (homes x months bootstrap), median across homes 8, A cheaper in 17/31 homes; 90% [62, 1,254] vs margin +/-468: inconclusive
+v2+LSTM vs v2+persistence: mean -83 Rs/yr [95% -327, 79] (homes x months bootstrap), median across homes 12, A cheaper in 18/31 homes; 90% [-279, 62] vs margin +/-468: equivalent within +/-Rs 468
+v2+perfect PV vs v2+LSTM: mean 189 Rs/yr [95% 53, 410] (homes x months bootstrap), median across homes 72, A cheaper in 23/31 homes; 90% [68, 368] vs margin +/-468: equivalent within +/-Rs 468
+
+[noisy_load]
+v2+LSTM vs baseline: mean 1,006 Rs/yr [95% 265, 1,929] (homes x months bootstrap), median across homes 226, A cheaper in 27/31 homes; 90% [369, 1,769] vs margin +/-468: A better, but not shown to exceed the margin
+v2+persistence vs baseline: mean 1,017 Rs/yr [95% 314, 1,913] (homes x months bootstrap), median across homes 111, A cheaper in 23/31 homes; 90% [393, 1,757] vs margin +/-468: A better, but not shown to exceed the margin
+v2+LSTM vs v2+persistence: mean -10 Rs/yr [95% -182, 106] (homes x months bootstrap), median across homes 47, A cheaper in 23/31 homes; 90% [-146, 92] vs margin +/-468: equivalent within +/-Rs 468
+v2+perfect PV vs v2+LSTM: mean 177 Rs/yr [95% 78, 337] (homes x months bootstrap), median across homes 91, A cheaper in 29/31 homes; 90% [88, 306] vs margin +/-468: equivalent within +/-Rs 468

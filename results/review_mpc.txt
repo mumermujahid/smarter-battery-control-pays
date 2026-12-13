@@ -1,0 +1,24 @@
+MPC TUNING on validation slice (sum of cost over tuning homes, lower is better):
+  ('scen', 24, 1.0, 10): 555,038
+  ('scen', 24, 1.0, 5): 555,135
+  ('det', 24, 0.5, 0): 555,217
+  ('det', 24, 1.0, 0): 555,217
+  ('det', 24, 0.0, 0): 555,318
+  ('det', 36, 0.0, 0): 555,387
+  ('det', 36, 0.5, 0): 555,393
+  ('det', 36, 1.0, 0): 555,393
+  ('det', 48, 0.0, 0): 555,686
+  ('det', 48, 0.5, 0): 555,686
+  ('det', 48, 1.0, 0): 555,686
+  ('scen', 24, 1.0, 3): 555,708
+Selected: horizon 24 h, terminal-value multiplier 0.5, scenarios K=10
+
+TEST slice, 31 homes, month weighted. battery saving at optimum median 47,614; margin delta = Rs 476/yr.
+baseline         median  99.0% of optimum
+rule v2+LSTM     median  99.5% of optimum
+MPC+LSTM         median  99.0% of optimum
+prob. MPC+LSTM   median  99.1% of optimum
+MPC+LSTM vs rule v2+LSTM: mean -128 Rs/yr [95% -418, 201] (homes x months bootstrap), median across homes -245, A cheaper in 5/31 homes; 90% [-371, 146] vs margin +/-476: equivalent within +/-Rs 476
+prob. MPC vs rule v2+LSTM: mean -61 Rs/yr [95% -338, 253] (homes x months bootstrap), median across homes -163, A cheaper in 6/31 homes; 90% [-291, 201] vs margin +/-476: equivalent within +/-Rs 476
+prob. MPC vs MPC: mean 66 Rs/yr [95% -35, 177] (homes x months bootstrap), median across homes 52, A cheaper in 27/31 homes; 90% [-16, 156] vs margin +/-476: equivalent within +/-Rs 476
+Wording rule: if the interval is not inside +/-delta and does not exclude 0, write "no clear additional economic benefit was demonstrated under the tested conditions".

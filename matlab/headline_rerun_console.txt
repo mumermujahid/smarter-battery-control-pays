@@ -1,0 +1,44 @@
+start
+P1: Time 0.4 Before 0 After 5000 | P2: Time 0.8 Before 0 After -10000
+run T2 done (76 s)
+logged variables:
+  Columns 1 through 8
+
+    {'duty'}    {'i_abc'}    {'ibat'}    {'idio'}    {'idq'}    {'idref'}    {'ipv'}    {'logsout'}
+
+  Columns 9 through 16
+
+    {'pll_f'}    {'pll_wt'}    {'ppv'}    {'tout'}    {'vdc'}    {'vdc_bat'}    {'vdq'}    {'vpv'}
+
+run T4 done (38 s)
+run T4noFF done (43 s)
+run MID done (63 s)
+=== Table II ===
+window 0.3-0.5 s | PV 9.727 kW | AC 9.411 kW | PV-to-AC 96.74 % | Vdc mean 699.95 V | I1 19.23 A pk (13.60 rms) | THD(2-50) 1.80 %
+window 0.9-1.1 s | PV 5.874 kW | AC 5.579 kW | PV-to-AC 94.98 % | Vdc mean 700.02 V | I1 11.38 A pk (8.05 rms) | THD(2-50) 3.13 %
+start-up: Vdc max 720.3 V (t<0.1 s) | after step: Vdc min 682.8 V, max 700.6 V (0.5-0.7 s)
+Vdc back within +/-5 V 62 ms after the step
+id before step (0.4-0.5 s) -19.17 A | id after (0.9-1.1 s) -11.38 A | iq mean -0.01 A
+PLL f: max deviation from 50 Hz after 0.1 s 0.002 Hz | during 0-0.1 s 0.009 Hz
+=== Table IV, T4 ===
+Idle      | Ibat -0.01 A | Vdc 699.8 (699-700) V | PV 2.77 kW | export 2.50 kW | THD 7.53 %
+Discharge | Ibat 12.50 A | Vdc 700.0 (699-701) V | PV 2.82 kW | export 7.51 kW | THD 2.65 %
+Charge    | Ibat -12.50 A | Vdc 700.1 (700-701) V | PV 2.88 kW | export -2.41 kW | THD 7.42 %
+  step at 0.4 s: peak deviation -1.0 V at 122 ms | back within +/-5 V after 0 ms
+  step at 0.8 s: peak deviation -1.8 V at 9 ms | back within +/-5 V after 0 ms
+  start-up: Vdc min 678.6 V (0-40 ms)
+  ripple in discharge window 4.17 A pp | Ibat peak after 0.05 s 16.4 A
+=== Table IV, T4noFF ===
+Idle      | Ibat -0.01 A | Vdc 699.8 (699-700) V | PV 2.77 kW | export 2.50 kW | THD 7.53 %
+Discharge | Ibat 12.50 A | Vdc 700.0 (699-701) V | PV 2.87 kW | export 7.57 kW | THD 2.48 %
+Charge    | Ibat -12.50 A | Vdc 699.9 (698-701) V | PV 2.90 kW | export -2.43 kW | THD 5.55 %
+  step at 0.4 s: peak deviation +23.4 V at 18 ms | back within +/-5 V after 67 ms
+  step at 0.8 s: peak deviation -45.9 V at 15 ms | back within +/-5 V after 86 ms
+  start-up: Vdc min 678.6 V (0-40 ms)
+  ripple in discharge window 4.19 A pp | Ibat peak after 0.05 s 16.1 A
+=== Table IV, midday ===
+window 0.3-0.4 | Ibat -0.00 A | Vdc 700.0 (699-701) V | PV 9.74 kW | export 9.42 kW
+window 0.6-1.0 | Ibat -12.50 A | Vdc 700.0 (699-701) V | PV 9.76 kW | export 4.44 kW
+THD Hann: idle 0.94 % | charge 1.99 % | rectangular: idle 1.80 % | charge 4.08 %
+step at 0.5 s: peak Vdc deviation -1.4 V | Ibat settles to -12.50 A
+done

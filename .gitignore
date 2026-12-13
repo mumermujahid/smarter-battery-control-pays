@@ -1,0 +1,10 @@
+data/PRECON/
+__pycache__/
+*.pyc
+slprj/
+*.slxc
+*.asv
+*.autosave
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini

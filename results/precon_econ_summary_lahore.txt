@@ -1,0 +1,68 @@
+PER-HOME BATTERY ECONOMICS, 31 PRECON homes (load 2018-19 mapped onto 2025-26), PV 4.96 kWp x 0.8 (placeholder), Dyness 10.24 kWh at Rs 525,000 (battery only), A-1 ToU 46.85/34.53, peak hours winter (17, 21), other (18, 23).
+Base: tariff growth 5%/yr, discount 12%, export Rs 8.13/kWh, battery capacity loss 2%/yr, PV loss 0.5%/yr, 10-year horizon. Not included: installation, fixed charges, backup value in load shedding, replacement. Saving = bill with PV only minus bill with PV and battery (degradation cost not counted as cash; it is the battery price).
+
+--- base case ---
+  baseline rule  : 10-yr NPV median Rs   -75,012 [min -227,413, max 53,879]; NPV>0 in 2/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,423; break-even price median Rs 449,988
+  rule v2 + LSTM : 10-yr NPV median Rs   -70,669 [min -225,979, max 45,727]; NPV>0 in 4/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,961; break-even price median Rs 454,331
+--- tariff growth 0% ---
+  baseline rule  : 10-yr NPV median Rs  -167,795 [min -289,180, max -64,568]; NPV>0 in 0/31 homes; payback within 10 yrs in 28/31; year-1 saving median Rs 65,423; break-even price median Rs 357,205
+  rule v2 + LSTM : 10-yr NPV median Rs  -164,204 [min -287,978, max -70,994]; NPV>0 in 0/31 homes; payback within 10 yrs in 28/31; year-1 saving median Rs 65,961; break-even price median Rs 360,796
+--- tariff growth 10% ---
+  baseline rule  : 10-yr NPV median Rs    42,423 [min -149,218, max 203,646]; NPV>0 in 23/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,423; break-even price median Rs 567,423
+  rule v2 + LSTM : 10-yr NPV median Rs    47,733 [min -147,487, max 193,346]; NPV>0 in 26/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,961; break-even price median Rs 572,733
+--- export Rs 5 ---
+  baseline rule  : 10-yr NPV median Rs   -31,744 [min -198,075, max 109,099]; NPV>0 in 11/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 73,380; break-even price median Rs 493,256
+  rule v2 + LSTM : 10-yr NPV median Rs   -27,529 [min -196,701, max 99,705]; NPV>0 in 13/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 73,887; break-even price median Rs 497,471
+--- export Rs 11 ---
+  baseline rule  : 10-yr NPV median Rs  -114,685 [min -254,315, max 3,245]; NPV>0 in 1/31 homes; payback within 10 yrs in 29/31; year-1 saving median Rs 58,126; break-even price median Rs 410,315
+  rule v2 + LSTM : 10-yr NPV median Rs  -110,225 [min -252,825, max -3,767]; NPV>0 in 0/31 homes; payback within 10 yrs in 29/31; year-1 saving median Rs 58,980; break-even price median Rs 414,775
+--- battery price -20% ---
+  baseline rule  : 10-yr NPV median Rs    29,988 [min -122,413, max 158,879]; NPV>0 in 23/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,423; break-even price median Rs 449,988
+  rule v2 + LSTM : 10-yr NPV median Rs    34,331 [min -120,979, max 150,727]; NPV>0 in 26/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,961; break-even price median Rs 454,331
+--- battery price +20% ---
+  baseline rule  : 10-yr NPV median Rs  -180,012 [min -332,413, max -51,121]; NPV>0 in 0/31 homes; payback within 10 yrs in 29/31; year-1 saving median Rs 65,423; break-even price median Rs 449,988
+  rule v2 + LSTM : 10-yr NPV median Rs  -175,669 [min -330,979, max -59,273]; NPV>0 in 0/31 homes; payback within 10 yrs in 29/31; year-1 saving median Rs 65,961; break-even price median Rs 454,331
+--- discount 8% ---
+  baseline rule  : 10-yr NPV median Rs    17,344 [min -166,221, max 172,061]; NPV>0 in 20/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,423; break-even price median Rs 542,344
+  rule v2 + LSTM : 10-yr NPV median Rs    22,644 [min -164,478, max 162,356]; NPV>0 in 22/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,961; break-even price median Rs 547,644
+--- discount 16% ---
+  baseline rule  : 10-yr NPV median Rs  -145,371 [min -274,019, max -36,229]; NPV>0 in 0/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,423; break-even price median Rs 379,629
+  rule v2 + LSTM : 10-yr NPV median Rs  -141,750 [min -272,819, max -43,181]; NPV>0 in 0/31 homes; payback within 10 yrs in 31/31; year-1 saving median Rs 65,961; break-even price median Rs 383,250
+
+--- base case by daily use (rule v2 + LSTM) ---
+  low use  (8-15 kWh/day, n=11): year-1 saving median Rs 60,962; NPV10 median Rs -104,805; payback within 10 yrs in 11/11; break-even price median Rs 420,195
+  mid use  (16-23 kWh/day, n=10): year-1 saving median Rs 70,622; NPV10 median Rs -38,994; payback within 10 yrs in 10/10; break-even price median Rs 486,006
+  high use (24-57 kWh/day, n=10): year-1 saving median Rs 74,998; NPV10 median Rs -12,474; payback within 10 yrs in 10/10; break-even price median Rs 512,526
+
+per home, base case (rule v2 + LSTM): house, kWh/day, year-1 saving, payback (yrs), NPV10, break-even price
+  House17    8.3    44,995    9.4    -217,244    307,756
+  House42   10.0    56,433    7.6    -127,616    397,384
+  House27   10.9    43,263    9.6    -225,979    299,021
+  House 9   11.6    52,386    8.2    -164,280    360,720
+  House 8   12.0    62,882    7.0     -86,277    438,723
+  House22   12.2    59,653    7.4    -113,387    411,613
+  House11   12.8    63,580    7.0     -85,785    439,215
+  House13   13.2    60,962    7.2    -104,805    420,195
+  House41   13.7    68,103    6.6     -56,847    468,153
+  House25   14.2    64,036    7.0     -84,777    440,223
+  House18   15.2    67,761    6.6     -54,363    470,637
+  House 5   15.6    64,014    7.0     -84,083    440,917
+  House36   15.9    72,928    6.3     -27,287    497,713
+  House39   16.1    74,155    6.2     -16,128    508,872
+  House20   16.4    69,799    6.5     -46,046    478,954
+  House37   17.1    65,961    6.8     -70,669    454,331
+  House32   17.5    74,410    6.1     -14,701    510,299
+  House33   17.6    64,127    7.0     -85,824    439,176
+  House21   17.8    71,444    6.3     -31,942    493,058
+  House29   23.3    61,680    7.2    -100,535    424,465
+  House23   23.4    83,777    5.6      41,814    566,814
+  House26   24.2    83,651    5.6      45,727    570,727
+  House 7   24.4    76,307    6.0      -1,532    523,468
+  House28   29.4    74,549    6.1     -14,198    510,802
+  House31   29.7    71,065    6.4     -42,616    482,384
+  House19   29.7    63,098    7.1     -94,869    430,131
+  House40   34.5    75,446    6.1     -10,751    514,249
+  House15   37.1    79,035    5.9       7,477    532,477
+  House 4   39.7    79,570    5.9      10,363    535,363
+  House34   39.8    65,561    6.9     -84,728    440,272
+  House16   57.2    63,909    7.1     -98,201    426,799

@@ -1,0 +1,16 @@
+AGEING SENSITIVITY: dispatch rerun every year with usable capacity Q_y; Q_{y+1} = Q_y - cal - cyc x EFC_y (EFC = discharged kWh / current capacity).
+Discount rate 10%; fixed tariff (no escalation); controller gains are DIFFERENCES in discounted annual bill over the horizon. Rs per home, 15 y max.
+[low] mean usable capacity at years 1,5,10,15 (rule v2+LSTM): 1.00, 0.93, 0.85, 0.77  (years to 70%: >15)
+[mid] mean usable capacity at years 1,5,10,15 (rule v2+LSTM): 1.00, 0.90, 0.77, 0.63  (years to 70%: 13)
+[high] mean usable capacity at years 1,5,10,15 (rule v2+LSTM): 1.00, 0.83, 0.61, 0.38  (years to 70%: 8)
+
+Net discounted gain of A over B (mean Rs/home, share of homes with positive net gain), replacement/horizon in years x implementation cost:
+  high v2_lstm vs baseline: 8y/Rs0: 5,917 (90%); 8y/Rs5000: 917 (35%); 8y/Rs15000: -9,083 (10%); 10y/Rs0: 6,927 (97%); 10y/Rs5000: 1,927 (39%); 10y/Rs15000: -8,073 (23%); 15y/Rs0: 8,760 (100%); 15y/Rs5000: 3,760 (45%); 15y/Rs15000: -6,240 (29%)
+  high v2_lstm vs v2_persistence: 8y/Rs0: -32 (74%); 8y/Rs5000: -5,032 (0%); 8y/Rs15000: -15,032 (0%); 10y/Rs0: 8 (77%); 10y/Rs5000: -4,992 (0%); 10y/Rs15000: -14,992 (0%); 15y/Rs0: 63 (81%); 15y/Rs5000: -4,937 (0%); 15y/Rs15000: -14,937 (0%)
+  high v2_persistence vs baseline: 8y/Rs0: 5,950 (84%); 8y/Rs5000: 950 (35%); 8y/Rs15000: -9,050 (16%); 10y/Rs0: 6,919 (84%); 10y/Rs5000: 1,919 (39%); 10y/Rs15000: -8,081 (23%); 15y/Rs0: 8,698 (90%); 15y/Rs5000: 3,698 (45%); 15y/Rs15000: -6,302 (29%)
+  low  v2_lstm vs baseline: 8y/Rs0: 5,631 (87%); 8y/Rs5000: 631 (35%); 8y/Rs15000: -9,369 (6%); 10y/Rs0: 6,530 (90%); 10y/Rs5000: 1,530 (39%); 10y/Rs15000: -8,470 (19%); 15y/Rs0: 8,221 (90%); 15y/Rs5000: 3,221 (42%); 15y/Rs15000: -6,779 (29%)
+  low  v2_lstm vs v2_persistence: 8y/Rs0: -184 (61%); 8y/Rs5000: -5,184 (0%); 8y/Rs15000: -15,184 (0%); 10y/Rs0: -185 (61%); 10y/Rs5000: -5,185 (0%); 10y/Rs15000: -15,185 (0%); 15y/Rs0: -153 (65%); 15y/Rs5000: -5,153 (0%); 15y/Rs15000: -15,153 (0%)
+  low  v2_persistence vs baseline: 8y/Rs0: 5,815 (77%); 8y/Rs5000: 815 (35%); 8y/Rs15000: -9,185 (13%); 10y/Rs0: 6,715 (77%); 10y/Rs5000: 1,715 (35%); 10y/Rs15000: -8,285 (23%); 15y/Rs0: 8,374 (77%); 15y/Rs5000: 3,374 (42%); 15y/Rs15000: -6,626 (29%)
+  mid  v2_lstm vs baseline: 8y/Rs0: 5,730 (90%); 8y/Rs5000: 730 (35%); 8y/Rs15000: -9,270 (10%); 10y/Rs0: 6,684 (90%); 10y/Rs5000: 1,684 (39%); 10y/Rs15000: -8,316 (23%); 15y/Rs0: 8,474 (90%); 15y/Rs5000: 3,474 (42%); 15y/Rs15000: -6,526 (29%)
+  mid  v2_lstm vs v2_persistence: 8y/Rs0: -126 (61%); 8y/Rs5000: -5,126 (0%); 8y/Rs15000: -15,126 (0%); 10y/Rs0: -101 (68%); 10y/Rs5000: -5,101 (0%); 10y/Rs15000: -15,101 (0%); 15y/Rs0: -34 (77%); 15y/Rs5000: -5,034 (0%); 15y/Rs15000: -15,034 (0%)
+  mid  v2_persistence vs baseline: 8y/Rs0: 5,856 (77%); 8y/Rs5000: 856 (35%); 8y/Rs15000: -9,144 (16%); 10y/Rs0: 6,784 (77%); 10y/Rs5000: 1,784 (39%); 10y/Rs15000: -8,216 (23%); 15y/Rs0: 8,508 (84%); 15y/Rs5000: 3,508 (42%); 15y/Rs15000: -6,492 (29%)

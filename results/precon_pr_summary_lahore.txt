@@ -1,0 +1,6 @@
+PV SYSTEM-FACTOR SENSITIVITY, 31 PRECON homes, 370 test days, base peak hours, PV 4.96 kWp. Rs per year per home.
+   PR  PV kWh/yr  saving at opt  baseline %opt  v2+LSTM %opt  gain mean  gain med  better  high-use gain
+ 0.65      6,140         43,638          98.5%         98.9%      1,077       276   23/31          2,383
+ 0.73      6,895         45,429          98.9%         99.3%      1,040       233   25/31          2,463
+ 0.80      7,557         47,415          99.0%         99.5%      1,011       223   27/31          2,301
+ 0.88      8,312         48,078          99.1%         99.6%        934       206   28/31          1,994

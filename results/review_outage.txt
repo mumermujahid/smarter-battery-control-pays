@@ -1,0 +1,38 @@
+OUTAGE / BACKUP SCENARIOS (hypothesis test): critical load = 30% of the household load; grid down => only critical load served from PV+battery.
+Outage timing/duration/share-of-days as named; 'announced' = schedule known to the controller (forecast-aware backup reserve = critical energy not covered by forecast PV in the next window).
+Metered zero readings must NOT be read as zero demand: use IMPUTE_ZEROS=1 so that runs of exact zeros (>=15 min) become missing and are filled from the same hour of other days.
+Mean over homes; bill = Rs/yr in the test slice annualised linearly (outage/PV runs are for scenario comparison; not month weighted); unserved = kWh/yr of critical energy.
+
+[evening_2h_20%]
+policy                  bill Rs/yr  unserved kWh/yr
+baseline                   103,559              5.4
+fixed_reserve_30%          106,527              2.4
+v2_lstm                    102,750              2.0
+v2_lstm+backup             103,372              2.0
+v2_persistence             102,683              2.0
+v2_persistence+backup      103,311              2.0
+
+[evening_4h_50%]
+policy                  bill Rs/yr  unserved kWh/yr
+baseline                    88,471             34.4
+fixed_reserve_30%           91,854             22.8
+v2_lstm                     88,554             16.4
+v2_lstm+backup              90,209             16.4
+v2_persistence              88,465             16.5
+v2_persistence+backup       90,160             16.4
+
+[night_4h_50%]
+policy                  bill Rs/yr  unserved kWh/yr
+baseline                    86,322            142.4
+fixed_reserve_30%           89,346            106.1
+v2_lstm                     85,610            133.0
+v2_lstm+backup              87,934             99.7
+v2_persistence              85,517            134.9
+v2_persistence+backup       87,902            100.0
+
+[unannounced_4h_50%]
+policy                  bill Rs/yr  unserved kWh/yr
+baseline                    89,226             31.8
+fixed_reserve_30%           92,501             23.9
+v2_lstm                     89,169             17.4
+v2_persistence              89,080             17.7

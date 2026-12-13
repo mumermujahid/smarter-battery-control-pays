@@ -1,0 +1,10 @@
+GRID-CHARGING MAP: profit per kWh delivered = P_peak - P_off/RT - w   (P_off Rs 34.53, spread = P_peak - P_off, RT round-trip, w marginal wear Rs/kWh delivered).
+Current tariff: spread 12.32, RT 0.84: break-even wear w* = 5.74 Rs/kWh delivered.
+  w =  0.0: spread needed for break-even at RT 0.80/0.84/0.90/0.95: 8.6, 6.6, 3.8, 1.8
+  w =  2.0: spread needed for break-even at RT 0.80/0.84/0.90/0.95: 10.6, 8.6, 5.8, 3.8
+  w =  5.7: spread needed for break-even at RT 0.80/0.84/0.90/0.95: 14.3, 12.3, 9.5, 7.5
+  w =  9.5: spread needed for break-even at RT 0.80/0.84/0.90/0.95: 18.1, 16.1, 13.3, 11.3
+  w = 15.0: spread needed for break-even at RT 0.80/0.84/0.90/0.95: 23.6, 21.6, 18.8, 16.8
+
+Allocated-capital wear = battery price / (EFC lifetime x usable capacity x DoD); incremental wear = marginal fade per extra cycle x replacement cost.
+Use incremental wear in w when asking whether to charge from the grid; the capital allocation overstates it when the battery is bought anyway.

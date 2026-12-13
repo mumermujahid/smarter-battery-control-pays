@@ -1,0 +1,25 @@
+PV SIZING SENSITIVITY, 31 PRECON homes, 370 test days, peak hours winter (17, 21) / other (18, 23). Yield 1,523 kWh/kWp/yr (PR 0.8, placeholder). Rs per year per home.
+
+--- fixed 4.96 kWp: array 5.0-5.0 kWp (median 5.0) ---
+battery saving at the optimum: median 47,415 [29,772 to 59,229]
+baseline rule 99.0% of optimum (quartiles 94.4 to 99.4); rule v2 + LSTM 99.5%; gain mean 1,011, median 223, better in 27/31 homes
+gain vs daily use: Spearman 0.71 (p=0.0000)
+  low use  (8-15 kWh/day, median array 5.0 kWp): baseline 99.5% of opt; gain mean 96; battery saving 41,922
+  mid use  (16-23 kWh/day, median array 5.0 kWp): baseline 98.9% of opt; gain mean 596; battery saving 48,328
+  high use (24-57 kWh/day, median array 5.0 kWp): baseline 94.2% of opt; gain mean 2,433; battery saving 53,179
+
+--- PV = 50% of use: array 1.0-6.8 kWp (median 2.0) ---
+battery saving at the optimum: median 24,519 [14,150 to 66,972]
+baseline rule 91.3% of optimum (quartiles 90.6 to 92.2); rule v2 + LSTM 98.5%; gain mean 2,099, median 1,904, better in 31/31 homes
+gain vs daily use: Spearman 0.64 (p=0.0001)
+  low use  (8-15 kWh/day, median array 1.4 kWp): baseline 90.2% of opt; gain mean 1,641; battery saving 19,649
+  mid use  (16-23 kWh/day, median array 2.0 kWp): baseline 91.3% of opt; gain mean 1,921; battery saving 24,889
+  high use (24-57 kWh/day, median array 3.8 kWp): baseline 92.2% of opt; gain mean 2,782; battery saving 43,103
+
+--- PV = 100% of use: array 1.9-13.7 kWp (median 4.0) ---
+battery saving at the optimum: median 47,321 [25,148 to 82,441]
+baseline rule 97.9% of optimum (quartiles 96.9 to 98.3); rule v2 + LSTM 98.8%; gain mean 654, median 489, better in 24/31 homes
+gain vs daily use: Spearman 0.60 (p=0.0004)
+  low use  (8-15 kWh/day, median array 2.9 kWp): baseline 97.3% of opt; gain mean 252; battery saving 37,429
+  mid use  (16-23 kWh/day, median array 4.1 kWp): baseline 98.1% of opt; gain mean 514; battery saving 47,529
+  high use (24-57 kWh/day, median array 7.6 kWp): baseline 97.9% of opt; gain mean 1,236; battery saving 60,412

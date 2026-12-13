@@ -1,0 +1,34 @@
+RE-COSTING WITH OPERATING-POINT-DEPENDENT CONVERTER LOSSES (loading as a fraction of the 6 kW household converter rating; LOSS_MAP from the Simulink study).
+ideal = constant RT 0.84 and lossless PV path (paper); rel = PV-path loss + battery efficiency varying with power but same mean at half load; abs = converter loss added on top of the 0.84 cell-level figure.
+NOTE: the optimum under rel/abs replays the ideal-efficiency LP schedule and is NOT feasible (it is not re-solved with the losses), so it is a lower bound on cost; compare the rule-based controllers only.
+Rs/yr/home, test slice, month weighted.
+
+[ideal]
+  mean annual bill: baseline: 108,195
+  mean annual bill: v2_persistence: 107,114
+  mean annual bill: v2_lstm: 107,163
+  mean annual bill: v2_ghi_era5: 106,917
+  mean annual bill: optimum: 106,810
+  v2+LSTM vs baseline: mean 1,033 Rs/yr [95% 268, 1,968] (homes x months bootstrap), median across homes 226, A cheaper in 27/31 homes; 90% [377, 1,812] vs margin +/-468: A better, but not shown to exceed the margin
+  v2+LSTM vs v2+persistence: mean -48 Rs/yr [95% -257, 82] (homes x months bootstrap), median across homes 24, A cheaper in 20/31 homes; 90% [-208, 68] vs margin +/-468: equivalent within +/-Rs 468
+  ranking (cheapest first): optimum < v2_ghi_era5 < v2_persistence < v2_lstm < baseline
+
+[rel]
+  mean annual bill: baseline: 120,451
+  mean annual bill: v2_persistence: 119,164
+  mean annual bill: v2_lstm: 119,092
+  mean annual bill: v2_ghi_era5: 119,028
+  mean annual bill: optimum: 118,987
+  v2+LSTM vs baseline: mean 1,359 Rs/yr [95% 563, 2,337] (homes x months bootstrap), median across homes 375, A cheaper in 30/31 homes; 90% [655, 2,178] vs margin +/-468: A better by more than the margin
+  v2+LSTM vs v2+persistence: mean 72 Rs/yr [95% -6, 144] (homes x months bootstrap), median across homes 73, A cheaper in 29/31 homes; 90% [8, 132] vs margin +/-468: equivalent within +/-Rs 468
+  ranking (cheapest first): optimum < v2_ghi_era5 < v2_lstm < v2_persistence < baseline
+
+[abs]
+  mean annual bill: baseline: 120,679
+  mean annual bill: v2_persistence: 119,392
+  mean annual bill: v2_lstm: 119,319
+  mean annual bill: v2_ghi_era5: 119,258
+  mean annual bill: optimum: 118,987
+  v2+LSTM vs baseline: mean 1,360 Rs/yr [95% 564, 2,336] (homes x months bootstrap), median across homes 379, A cheaper in 30/31 homes; 90% [658, 2,180] vs margin +/-468: A better by more than the margin
+  v2+LSTM vs v2+persistence: mean 73 Rs/yr [95% -3, 144] (homes x months bootstrap), median across homes 72, A cheaper in 29/31 homes; 90% [10, 132] vs margin +/-468: equivalent within +/-Rs 468
+  ranking (cheapest first): optimum < v2_ghi_era5 < v2_lstm < v2_persistence < baseline
